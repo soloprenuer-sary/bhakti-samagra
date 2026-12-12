@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#63252B">
+<title>Divine – the temple gallery</title>
+<link rel="icon" href="/home-version2/img/lotus-mark.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/home-version2/style.css">
+<link rel="modulepreload" href="/home-version2/lib/three.module.js">
+</head>
+<body class="loading">
+<canvas id="view" aria-label="A walk-through temple gallery of idols. The Collection list reaches every piece."></canvas>
+
+<div id="loader" role="status">
+  <img src="/home-version2/img/lotus-mark.svg" alt="" width="56" height="56">
+  <p>Lighting the halls</p>
+  <span><i id="bar"></i></span>
+</div>
+
+<a class="brand" href="#museum" data-go="museum"><img src="/home-version2/img/lotus-mark.svg" alt="" width="30" height="30">Divine</a>
+
+<div class="top">
+  <nav aria-label="Primary">
+    <a href="#museum" data-go="museum" aria-current="page">Gallery</a>
+    <a href="#collection" data-go="collection">Collection</a>
+    <a href="#about" data-go="about">About</a>
+    <a href="#care" data-go="care">Care</a>
+    <a href="#contact" data-go="contact">Contact</a>
+  </nav>
+  <div class="map">
+    <canvas id="map" width="440" height="150" aria-hidden="true"></canvas>
+    <p id="where">Entrance</p>
+  </div>
+</div>
+
+<p class="hall" id="hall" aria-live="polite"></p>
+
+<section class="card" id="intro">
+  <h1>Idols for the<br>quiet corner of home</h1>
+  <p>Fourteen idols in three sunlit halls. Walk in and stand before any of them.</p>
+  <button id="enter" class="solid" type="button">Enter the gallery</button>
+</section>
+
+<section class="card" id="piece" hidden aria-live="polite">
+  <p class="deity"><span id="p-deity"></span><span id="p-count"></span></p>
+  <h2 id="p-name"></h2>
+  <p id="p-note"></p>
+  <dl><div><dt>Finish</dt><dd id="p-finish"></dd></div><div><dt>Height</dt><dd id="p-height"></dd></div><div><dt>Pose</dt><dd id="p-pose"></dd></div></dl>
+  <a class="solid" id="p-link">View this idol</a>
+</section>
+
+<div class="rail" id="rail">
+  <button id="prev" class="step" type="button" aria-label="Previous idol">‹</button>
+  <ol id="thumbs"></ol>
+  <button id="next" class="step" type="button" aria-label="Next idol">›</button>
+</div>
+
+<aside class="panel" id="panel" aria-hidden="true" inert>
+  <button class="close" type="button" data-go="museum" aria-label="Close">×</button>
+
+  <div data-page="collection">
+    <h2>Collection</h2>
+    <p class="lead">Fourteen pieces. Choose one and walk straight to it.</p>
+    <ul id="list"></ul>
+  </div>
+
+  <div data-page="about">
+    <h2>About</h2>
+    <p class="lead">Devotional sculptures for the quiet corners of a home.</p>
+    <img src="/home-version2/img/ram-darbar.webp" alt="Ram Darbar idol in black">
+    <p>Each idol is designed digitally, printed in UV resin and finished by hand.</p>
+  </div>
+
+  <div data-page="care">
+    <h2>Care</h2>
+    <p class="lead">Simple habits keep the detail crisp.</p>
+    <ul class="plain">
+      <li>Dust with a soft, dry brush.</li>
+      <li>Keep out of direct sun and away from heat.</li>
+      <li>Lift by the base, not by a hand, weapon or arch.</li>
+    </ul>
+    <p><a class="solid" href="/care">Full care guide</a></p>
+  </div>
+
+  <div data-page="contact">
+    <h2>Contact</h2>
+    <p class="lead">Questions about a piece or a bulk order.</p>
+    <p><a class="solid" href="/contact">Go to the contact page</a></p>
+  </div>
+</aside>
+
+<noscript><p class="noscript">This gallery needs JavaScript. <a href="/shop">See all idols in the shop.</a></p></noscript>
+<script type="module" src="/home-version2/gallery.js"></script>
+</body>
+</html>
