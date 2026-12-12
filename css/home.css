@@ -1,0 +1,210 @@
+/* Divine Heritage – homepage (mural direction) */
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+
+/* ================= HERO: plaster wall + carved arch window ================= */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#F1E5CC,#E7D5B5)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 74% 42%,rgba(255,255,255,.6),transparent 70%);pointer-events:none}
+.hero__grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(2rem,5vw,5rem);align-items:center;min-height:clamp(36rem,86vh,54rem);padding-block:clamp(3.4rem,6vw,5.4rem)}
+.hero__copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.6rem}
+.hero__title{font-size:clamp(2.8rem,5.3vw,5.5rem);font-weight:500;line-height:.95;color:var(--p-maroon)}
+.hl{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.04em}.hl>span{display:block}
+.hero__title em{font-style:italic;color:var(--p-lotus)}
+.hero__text{max-width:30rem;font-size:var(--fs-lg);color:var(--text-soft)}
+.hero__cta{display:flex;align-items:center;gap:2.2rem;flex-wrap:wrap;margin-top:.3rem}
+.hero__facts{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:.4rem;font-size:var(--fs-xs);letter-spacing:.22em;text-transform:uppercase;color:var(--ornament-deep);font-weight:600}
+.hero__facts li{display:flex;align-items:center;gap:.6rem}
+.hero__facts li::before{content:"";width:6px;height:6px;background:var(--p-lotus);transform:rotate(45deg)}
+
+.mural{position:relative;width:min(100%,27rem);margin:0 auto;aspect-ratio:300/420}
+.mural__stage{position:absolute;inset:0;isolation:isolate}
+.mural__scene{position:absolute;inset:0;-webkit-mask:url(../assets/art/arch-mask.svg) center/100% 100% no-repeat;mask:url(../assets/art/arch-mask.svg) center/100% 100% no-repeat;background:#CFE6E2;filter:drop-shadow(0 30px 40px rgba(48,35,31,.35))}
+.mural__scene img{width:100%;height:100%;object-fit:cover}
+.mural__idols{position:absolute;inset:0}
+.mural__idol{position:absolute;display:block;bottom:14%}
+.mural__idol img{display:block;width:100%;height:auto;filter:drop-shadow(0 7px 5px rgba(48,35,31,.4));transition:transform .9s var(--ease);transform-origin:50% 100%}
+.mural__idol:hover img{transform:scale(1.04)}
+.mural__idol--c{left:30%;width:40%}
+.mural__idol--l{left:10%;width:27%}
+.mural__idol--r{right:10%;width:27%}
+.mural__frame{position:absolute;left:-1.33%;top:-11.43%;width:102.67%;max-width:none;z-index:5;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(48,35,31,.3))}
+.mural__peacock{position:absolute;z-index:6;width:36%;bottom:-2%;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
+.mural__peacock--l{left:-26%}
+.mural__peacock--r{right:-26%;transform:scaleX(-1);animation-delay:-3.5s}
+.mural__lotus{position:absolute;z-index:6;width:15%;bottom:-3%}
+.mural__lotus--l{left:7%}.mural__lotus--r{right:7%}
+.mural__cap{position:absolute;left:0;right:0;bottom:-2.6rem;text-align:center;font-size:var(--fs-xs);letter-spacing:.2em;text-transform:uppercase;color:var(--text-soft)}
+.mural__cap a{color:var(--accent);border-bottom:1px solid var(--p-gold);padding-bottom:2px}
+
+/* ================= DEITIES ================= */
+.deities{background:var(--surface)}
+.deity-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(2.2rem,3vw,3.2rem) clamp(1rem,2vw,2rem)}
+.dtile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem}
+.dtile__arch{position:relative;display:block;width:100%;aspect-ratio:4/5;border:2px solid var(--p-brass);outline:1px solid var(--line);outline-offset:5px;border-radius:var(--radius-arch);padding:.5rem;transition:border-color .4s,transform .7s var(--ease),outline-offset .5s var(--ease);background:var(--surface)}
+.dtile__plate{display:block;position:relative;width:100%;height:100%;border-radius:999px 999px 0 0;background:var(--plate,var(--p-cream));isolation:isolate;overflow:hidden}
+.dtile__plate::before{content:"";position:absolute;inset:0;background:url(../assets/art/pattern-floral.svg);opacity:.14}
+.dtile__plate img{position:absolute;left:6%;bottom:3%;width:88%;height:82%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply;filter:brightness(1.03) contrast(1.04);transition:transform 1s var(--ease)}
+.dtile:hover .dtile__plate img{transform:scale(1.06)}
+.dtile:hover .dtile__arch{border-color:var(--p-lotus);transform:translateY(-6px);outline-offset:8px}
+.dtile__name{font-family:var(--font-display);font-size:clamp(1.5rem,2.2vw,2rem);font-weight:600;margin-top:1.3rem;line-height:1.05}
+.dtile__note{font-size:var(--fs-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--ornament-deep);font-weight:600}
+
+/* ================= COLLECTIONS ================= */
+.coll{position:relative;overflow:hidden;padding-block:var(--section)}
+.piece{display:flex;flex-direction:column;gap:.95rem}
+.piece__img{position:relative;display:block;aspect-ratio:4/5;background:var(--plate);border:1px solid var(--p-brass);isolation:isolate;overflow:hidden}
+.piece__img::before{content:"";position:absolute;inset:0;background:url(../assets/art/pattern-floral.svg);opacity:.13}
+.piece--arch .piece__img{border-radius:var(--radius-arch)}
+.piece__img img{position:absolute;inset:10% 8% 5%;width:84%;height:85%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply;filter:brightness(1.03) contrast(1.04);transition:transform 1s var(--ease)}
+.piece:hover .piece__img img{transform:scale(1.05)}
+.piece__meta{display:flex;flex-direction:column;gap:.15rem}
+.piece__meta small{font-size:var(--fs-xs);letter-spacing:.2em;text-transform:uppercase}
+.piece__meta b{font-family:var(--font-display);font-size:clamp(1.5rem,2vw,1.9rem);font-weight:600;line-height:1.05}
+.piece__meta span{font-size:var(--fs-sm)}
+.coll__copy,.coll__center{display:flex;flex-direction:column;gap:1.3rem;align-items:flex-start}
+/* I. Mahadev: lagoon teal */
+.coll--mahadev{background:linear-gradient(160deg,var(--p-lagoon-deep),var(--p-lagoon) 70%,#3A9099)}
+.coll__mandala{position:absolute;right:-14%;top:50%;width:min(900px,85vw);aspect-ratio:1;transform:translateY(-50%);background:url(../assets/art/mandala-line.svg) center/contain no-repeat;opacity:.2;animation:turn 280s linear infinite}
+.coll--mahadev .coll__mandala{filter:brightness(1.6)}
+.coll__grid{position:relative;display:grid;grid-template-columns:4fr 4.4fr 3.6fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.coll--mahadev .piece__img{border-color:var(--p-champagne)}
+.coll--mahadev .piece__meta small{color:var(--p-champagne)}
+.coll--mahadev .piece--lg .piece__img{aspect-ratio:3/4}
+.coll__stack{display:grid;gap:1.8rem}
+.coll__stack .piece{flex-direction:row;align-items:center;gap:1.2rem}
+.coll__stack .piece__img{width:46%;flex:none;aspect-ratio:1}
+/* II. Hanuman: blush garden */
+.coll--hanuman{background:var(--p-blush)}
+.coll__head{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;margin-bottom:var(--sp-7);max-width:44rem}
+.coll__row{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3.4vw,3.4rem);padding-bottom:3.6rem}
+.coll--hanuman .piece{position:relative}
+.coll--hanuman .piece:nth-child(2){transform:translateY(3.6rem)}
+.coll--hanuman .piece::before{content:attr(data-n);position:absolute;right:.2rem;top:-3.2rem;font-family:var(--font-display);font-size:6.4rem;line-height:1;color:var(--p-lotus);opacity:.32;pointer-events:none}
+.coll--hanuman .piece__meta small{color:var(--p-lotus)}
+.coll--hanuman .piece__img{border-color:var(--p-lotus)}
+/* III. Golden: maroon */
+.coll--golden{background:radial-gradient(ellipse 70% 80% at 50% 50%,#7a2f33,var(--p-maroon) 60%,var(--p-burgundy))}
+.coll__ring{position:absolute;left:50%;top:50%;width:min(1100px,110vw);aspect-ratio:1;transform:translate(-50%,-50%);background:url(../assets/art/mandala-line.svg) center/contain no-repeat;opacity:.2;animation:turn 320s linear infinite reverse}
+.coll__duo{position:relative;display:grid;grid-template-columns:1fr minmax(0,.95fr) 1fr;gap:clamp(1.4rem,3.4vw,3.4rem);align-items:center}
+.coll__center{align-items:center;text-align:center}
+.coll--golden .piece{align-items:center;text-align:center}
+.coll--golden .piece__img{border-radius:50%;aspect-ratio:1;width:100%;border-color:var(--p-champagne);box-shadow:0 0 0 10px rgba(216,196,158,.14)}
+.coll--golden .piece__img img{inset:9% 10% 7%;width:80%;height:84%}
+.coll--golden .piece__meta small{color:var(--p-champagne)}
+
+/* ================= BESTSELLING ================= */
+.best{background:var(--surface)}
+.grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(2.2rem,3vw,3.2rem) clamp(1rem,2vw,2rem)}
+.center-cta{text-align:center;margin-top:var(--sp-7)}
+
+/* ================= STORY ================= */
+.story{background:linear-gradient(180deg,#E3EBD8,var(--p-mist-sage));overflow:hidden}
+.story__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.story__frame{position:relative;margin:0;aspect-ratio:4/5;background:var(--p-ivory);border:1px solid var(--line-strong);padding:1.3rem;box-shadow:var(--shadow-lift)}
+.story__frame::before,.story__frame::after{content:"";position:absolute;width:clamp(60px,9vw,96px);aspect-ratio:1;background:url(../assets/art/corner.svg) center/contain no-repeat;z-index:3}
+.story__frame::before{left:-14px;top:-14px}
+.story__frame::after{right:-14px;bottom:-14px;transform:rotate(180deg)}
+.story__plate{display:block;position:relative;width:100%;height:100%;background:var(--plate,var(--p-cream));isolation:isolate;overflow:hidden}
+.story__plate::before{content:"";position:absolute;inset:0;background:url(../assets/art/pattern-floral.svg);opacity:.14}
+.story__plate img{position:absolute;inset:8% 6% 4%;width:88%;height:88%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply;filter:brightness(1.03) contrast(1.04)}
+.story__frame figcaption{position:absolute;left:1.3rem;right:1.3rem;bottom:1.3rem;padding:.8rem 1rem;background:rgba(245,239,227,.92);font-family:var(--font-display);font-size:1.25rem;z-index:2;display:flex;justify-content:space-between;gap:1rem}
+.story__copy{display:flex;flex-direction:column;gap:1.5rem;align-items:flex-start}
+.story__drop{font-size:var(--fs-lg);color:var(--p-brown)}
+.story__drop::first-letter{float:left;font-family:var(--font-display);font-size:5.6rem;line-height:.78;padding:.35rem .7rem 0 0;color:var(--p-lotus);font-weight:600}
+.story__steps{display:grid;gap:1.4rem;margin-top:1rem;width:100%}
+.story__steps li{display:grid;grid-template-columns:3.4rem 1fr;gap:1rem;align-items:start;border-top:1px solid var(--line-strong);padding-top:1.1rem}
+.story__steps span{font-family:var(--font-display);font-size:2.1rem;color:var(--p-lotus);line-height:1}
+.story__steps h3{font-size:1.55rem;margin-bottom:.2rem}
+.story__steps p{font-size:var(--fs-sm);color:var(--text-soft)}
+
+/* ================= HERITAGE SHOWCASE ================= */
+.heritage{position:relative;overflow:hidden;background:var(--p-maroon);padding-block:calc(var(--section) + 1.5rem)}
+.heritage::before,.heritage::after{content:"";position:absolute;left:0;right:0;height:28px;background:url(../assets/art/border-arcade.svg) repeat-x center/auto 26px;z-index:2}
+.heritage::before{top:0;border-bottom:1px solid var(--line-on-dark)}
+.heritage::after{bottom:0;transform:scaleY(-1);border-bottom:1px solid var(--line-on-dark)}
+.heritage__jali{position:absolute;inset:0;background:url(../assets/art/jali.svg);opacity:.1}
+.heritage__corner{position:absolute;width:clamp(70px,10vw,150px);aspect-ratio:1;background:url(../assets/art/corner.svg) center/contain no-repeat;z-index:2}
+.c-tl{left:1.4rem;top:2.6rem}.c-tr{right:1.4rem;top:2.6rem;transform:scaleX(-1)}
+.c-bl{left:1.4rem;bottom:2.6rem;transform:scaleY(-1)}.c-br{right:1.4rem;bottom:2.6rem;transform:rotate(180deg)}
+.heritage__in{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.heritage__col{display:flex;flex-direction:column;gap:1.3rem;align-items:flex-start}
+.heritage__mandala img{width:100%;filter:drop-shadow(0 34px 60px rgba(0,0,0,.55));animation:turn 200s linear infinite}
+.motifs{margin:0;display:grid;gap:1.9rem}
+.motifs dt{font-family:var(--font-display);font-size:1.9rem;font-weight:600;color:var(--p-ivory);display:flex;align-items:center;gap:.8rem}
+.motifs dt::before{content:"";width:7px;height:7px;background:var(--p-gold);transform:rotate(45deg)}
+.motifs dd{margin:.35rem 0 0;color:var(--p-champagne);font-size:var(--fs-sm);max-width:18rem}
+
+/* ================= TRUST ================= */
+.trust{background:var(--surface);padding-block:var(--section) clamp(3rem,6vw,5rem);border-bottom:1px solid var(--line)}
+.trust__grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.trust__grid li{padding:0 1.3rem;text-align:center;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.trust__grid li:first-child{border-left:0}
+.trust__icon{width:3.5rem;height:3.5rem;display:grid;place-items:center;transform:rotate(45deg);border:1px solid var(--p-lotus);margin-bottom:1rem;background:var(--p-mist-pink)}
+.trust__icon svg{transform:rotate(-45deg);width:24px;height:24px;fill:none;stroke:var(--p-maroon);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.trust__grid h3{font-size:1.5rem;font-weight:600}
+.trust__grid p{font-size:var(--fs-sm);color:var(--text-soft);max-width:14rem}
+
+/* ================= VOICES ================= */
+.voices{background:linear-gradient(180deg,var(--p-mist-sky),#DCEBEE)}
+.voices__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,2.4rem)}
+.voice{position:relative;display:flex;flex-direction:column;gap:1.2rem;padding:2.4rem 2rem 2rem;background:var(--surface);border:1px solid var(--line-strong);margin:0}
+.voice::before{content:"“";position:absolute;left:1.6rem;top:-.4rem;font-family:var(--font-display);font-size:6rem;line-height:1;color:var(--p-lotus)}
+.voice blockquote{margin:1.6rem 0 0;font-family:var(--font-display);font-size:1.55rem;line-height:1.25;font-weight:500}
+.voice footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:var(--fs-sm);padding-top:1rem;border-top:1px solid var(--line)}
+.voice cite{font-style:normal;font-weight:600}
+.sample-tag{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line-strong);padding:.2rem .5rem;color:var(--text-soft)}
+
+/* ================= NEWSLETTER ================= */
+.news{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--p-lagoon-deep),var(--p-lagoon));padding-block:calc(var(--section) * .8)}
+.news__mandala{position:absolute;left:50%;top:50%;width:min(1000px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);background:url(../assets/art/mandala-line.svg) center/contain no-repeat;opacity:.2;filter:brightness(1.6);animation:turn 300s linear infinite}
+.news__in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.2rem}
+.news__form{width:min(34rem,100%);margin-top:.8rem}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1100px){
+  .hero__grid{grid-template-columns:1fr;min-height:0;gap:3.4rem}
+  .mural{margin-bottom:3.4rem}
+  .deity-grid{grid-template-columns:repeat(2,1fr)}
+  .coll__grid{grid-template-columns:1fr 1fr}
+  .coll__copy{grid-column:1/-1}
+  .coll__duo{grid-template-columns:1fr 1fr}
+  .coll__center{grid-column:1/-1;order:-1}
+  .grid-products{grid-template-columns:repeat(2,1fr)}
+  .story__grid{grid-template-columns:1fr}
+  .story__frame{max-width:30rem}
+  .heritage__in{grid-template-columns:1fr}
+  .heritage__mandala{max-width:34rem;margin-inline:auto;order:2}
+  .heritage__col:last-child{order:3}
+  .trust__grid{grid-template-columns:repeat(3,1fr);row-gap:2.4rem}
+  .trust__grid li:nth-child(4){border-left:0}
+  .voices__grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .mural__peacock--l{left:-9%}.mural__peacock--r{right:-9%}
+  .mural__peacock{width:30%;bottom:-6%}
+  .deity-grid{gap:1.6rem .8rem}
+  .dtile__note{display:none}
+  .coll__row{grid-template-columns:1fr;padding-bottom:0}
+  .coll--hanuman .piece:nth-child(2){transform:none}
+  .coll--hanuman .piece::before{font-size:4.4rem;top:-2rem}
+  .coll__grid{grid-template-columns:1fr}
+  .coll__duo{grid-template-columns:1fr}
+  .coll__stack .piece{flex-direction:column;align-items:stretch}
+  .coll__stack .piece__img{width:100%;aspect-ratio:4/5}
+  .grid-products{gap:2rem .8rem}
+  .trust__grid{grid-template-columns:1fr 1fr}
+  .trust__grid li{border-left:0;border-top:1px solid var(--line);padding-top:1.4rem}
+  .heritage__corner{width:60px}
+}
+@media (prefers-reduced-motion:reduce){.mural__peacock,.heritage__mandala img,.coll__ring,.coll__mandala,.news__mandala{animation:none}}
+
+/* ---------- gates in each section ---------- */
+.dtile .gate-wrap{width:100%}
+.dtile__name{margin-top:.4rem}
+.coll--mahadev .piece--lg .gate-wrap{padding-inline:6%}
+.coll--hanuman .piece--gate .gate-wrap,.coll--golden .piece--gate .gate-wrap{padding-inline:8%}
+.coll--golden .piece--gate{align-items:center}
+.story__frame{background:none;border:0;padding:0;box-shadow:none;aspect-ratio:auto;max-width:27rem;margin-inline:auto;width:100%}
+.story__frame::before,.story__frame::after{display:none}
+.story__gate{display:block}
+.story__frame figcaption{position:static;background:none;justify-content:center;gap:1.2rem;padding:.4rem 0 0}

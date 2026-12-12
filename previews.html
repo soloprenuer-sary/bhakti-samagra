@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout previews – Divine Heritage Idols</title>
+<link rel="icon" href="assets/art/lotus-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css?v=1797021559">
+<link rel="stylesheet" href="css/site.css?v=1797021559">
+<link rel="stylesheet" href="css/gates.css?v=1797021559">
+<link rel="stylesheet" href="css/layouts.css?v=1797021559">
+</head>
+<body>
+<div class="hub"><div class="hub__in">
+  <span class="lay-name" style="color:var(--accent)">Previews</span>
+  <h1>Three layout directions</h1>
+  <p class="lede">The same products, gates and mural art, arranged three different ways. Open each one, then use the bar at the bottom of the screen to switch.</p>
+  <div class="hub__grid" id="hub"></div>
+</div></div>
+<script src="js/data.js?v=1797021559"></script>
+<script>
+(function () {
+  var D = window.DIVINE, by = function (id) { return D.products.filter(function (p) { return p.id === id; })[0]; };
+  function g(p, s) { return '<span class="gate-wrap"><span class="gate gate--' + s + '"><span class="gate__win" style="--plate:' + p.plate + '"><img src="' + p.img + '" alt=""></span><img class="gate__ring" src="assets/art/ring-' + s + '.svg" alt=""></span></span>'; }
+  var cards = [
+    ['index.html', 'Current home', 'The mural window hero, one gate style per section.', 'panchmukhi-hanuman', 'cusp'],
+    ['layout-a.html', 'A · Gateway Hall', 'Symmetrical. A five-gate arcade stands across the hero, then three large gates on maroon.', 'shiva-mahayogi', 'ogee'],
+    ['layout-b.html', 'B · Editorial Gallery', 'Asymmetric and magazine-like: a numbered deity index, overlapping gates and a scrolling shelf.', 'maa-kali', 'round'],
+    ['layout-c.html', 'C · Sanctum Terrace', 'Immersive. Idols stand on a dusk terrace above the lotus pond, with a sticky story column.', 'nataraja', 'gable']
+  ];
+  document.getElementById('hub').innerHTML = cards.map(function (c) {
+    return '<a class="hub__card" href="' + c[0] + '">' + g(by(c[3]), c[4]) + '<h2>' + c[1] + '</h2><p>' + c[2] + '</p><span class="link-arrow" style="align-self:flex-start">Open preview</span></a>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

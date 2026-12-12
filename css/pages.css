@@ -1,0 +1,25 @@
+/* About + Contact */
+.page-hero h1 em{color:var(--p-gold,#E3B95A);font-style:italic}
+.ab-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.ab-copy .lede{margin-top:1rem}
+.ab-steps{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem}
+.ab-steps li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.3rem 1.4rem;background:var(--p-ivory);border:1px solid var(--line);box-shadow:var(--shadow-lift)}
+.ab-steps li>span{font-family:var(--font-display);font-size:2rem;color:var(--accent);line-height:1}
+.ab-steps h3{font-family:var(--font-display);font-size:1.25rem;margin:0 0 .3rem}
+.ab-steps p{margin:0;color:var(--text-soft)}
+.ab-vals{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.ab-vals li{padding:1.5rem;border:1px solid var(--line-on-dark);background:rgba(255,255,255,.04)}
+.ab-vals b{display:block;font-family:var(--font-display);font-size:1.3rem;color:var(--p-ivory);margin-bottom:.5rem}
+.ab-vals p{margin:0;opacity:.82}
+.ab-cta .btn{margin:.4rem}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.ct-list{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:1rem}
+.ct-list li{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.ct-list b{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.ct-form{display:grid;gap:1.1rem;padding:clamp(1.4rem,3vw,2.2rem);background:var(--p-ivory);border:1px solid var(--line-strong);box-shadow:var(--shadow-lift)}
+.ct-form label{display:grid;gap:.4rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-soft)}
+.ct-form input,.ct-form textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--text);padding:.8rem .9rem;border:1px solid var(--line-strong);background:#fff;border-radius:0}
+.ct-form input:focus,.ct-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ct-note{margin:0;font-size:.85rem;color:var(--text-soft)}
+@media (max-width:820px){.ab-grid,.ct-grid{grid-template-columns:1fr}.ab-vals{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ab-vals{grid-template-columns:1fr}}

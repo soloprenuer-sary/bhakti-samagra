@@ -1,0 +1,39 @@
+/* Type and motion polish. Loaded last.
+   Display: Marcellus (inscriptional Roman, one weight). Text: Mukta (Ek Type, Mumbai). */
+
+/* cross-fade between pages in browsers that support it */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+
+/* Lenis owns the scrolling */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+
+body { font-synthesis: none; }
+
+/* Marcellus has a single weight: size and colour carry the hierarchy */
+h1, h2, h3, h4, .h2, .h2 em, .logo__word, .price-line b, .shop__count, .dtile__name, .piece__meta b, .pcard__name,
+.motifs dt, .trust__grid h3, .fgroup summary, .acc summary, .interlude__q, .interlude__q em, .story__drop::first-letter,
+.line-item h4, .hero__title, .hero__title em, .page-hero h1 em, .ab-steps li > span, .ab-vals b { font-weight: 400; font-style: normal; }
+h1, h2, .h2 { letter-spacing: 0; line-height: 1.14; text-wrap: balance; }
+.logo__word { letter-spacing: .22em; padding-left: .22em; }
+
+/* sentence case instead of tracked capitals */
+.eyebrow, .btn, .link-arrow, .announce, .hdr__nav a, .hdr__nav button.drop-trigger, .mega h4, .link-btn, .pcard__tag,
+.pcard__cat, .footer h4, .field button, .hero__facts, .mural__cap, .dtile__note, .piece__meta small, .sample-tag,
+.crumbs, .dnav button, .fchip, .stage__hint, .opt h3, .ct-list b, .ct-form label { text-transform: none; letter-spacing: .01em; }
+.eyebrow, .mega h4, .footer h4, .opt h3 { font-size: 1rem; }
+.btn, .link-arrow, .link-btn, .field button { font-size: 1.0625rem; }
+.hdr__nav a, .hdr__nav button.drop-trigger { font-size: 1.0625rem; font-weight: 500; }
+.announce, .hero__facts, .mural__cap, .dtile__note, .piece__meta small, .pcard__cat, .crumbs, .dnav button, .fchip,
+.ct-list b, .ct-form label { font-size: .9375rem; }
+.pcard__tag, .stage__hint, .sample-tag { font-size: .8125rem; }
+.pcard__price em, .price-line em { letter-spacing: 0; font-weight: 600; font-size: .9rem; }
+.price-line b, .price-line s, .pcard__price { font-variant-numeric: tabular-nums; }
+
+/* one easing curve; no ambient looping */
+:root { --ease: cubic-bezier(.22,1,.36,1); }
+.mural__peacock, .coll__mandala, .coll__ring, .heritage__mandala img, .news__mandala, .page-hero__art, .interlude__art { animation: none; }
+
+/* the empty toast peeked above the bottom edge */
+.toast:not(.is-on){visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}

@@ -1,0 +1,94 @@
+/* Divine Heritage – design tokens
+   Three layers: primitive (raw values) → semantic (purpose) → component (per-part).
+   Rule: components and pages reference semantic or component tokens, never raw hex. */
+
+:root {
+  /* ---------- 1. PRIMITIVE ---------- */
+  --p-vermilion: #963B32;
+  --p-maroon: #63252B;
+  --p-burgundy: #492126;
+  --p-terracotta: #AD6550;
+  --p-gold: #B18A50;
+  --p-brass: #92703D;
+  --p-peacock: #315A50;
+  --p-teal: #47776D;
+  --p-ivory: #F5EFE3;
+  --p-cream: #E9DDC8;
+  --p-sand: #D6C4A8;
+  --p-champagne: #D8C49E;
+  --p-brown: #30231F;
+  --p-brown-soft: #5A463E;
+  --p-mist-teal: #D3DDD2;
+  --p-mist-rose: #E8D3C7;
+  /* mural accents: lotus pond, palace garden */
+  --p-lagoon: #2A7F8A;
+  --p-lagoon-deep: #1F6370;
+  --p-blush: #F2DDD3;
+  --p-lotus: #D4637F;
+  --p-leaf: #3E7F54;
+  --p-mist-pink: #F1CFD5;
+  --p-mist-sky: #CFE3EA;
+  --p-mist-sage: #D4E2CC;
+  --p-mist-saffron: #F3DFA9;
+  --p-mist-lilac: #DCD2EA;
+
+  /* ---------- 2. SEMANTIC ---------- */
+  --surface: var(--p-ivory);
+  --surface-warm: var(--p-cream);
+  --surface-sand: var(--p-sand);
+  --surface-deep: var(--p-maroon);
+  --surface-deepest: var(--p-burgundy);
+  --surface-peacock: var(--p-peacock);
+  --text: var(--p-brown);
+  --text-soft: var(--p-brown-soft);
+  --text-inverse: var(--p-ivory);
+  --text-inverse-soft: var(--p-champagne);
+  --accent: var(--p-vermilion);
+  --ornament: var(--p-gold);
+  --ornament-deep: var(--p-brass);
+  --line: rgba(146, 112, 61, .38);
+  --line-strong: var(--p-brass);
+  --line-on-dark: rgba(216, 196, 158, .35);
+  --focus: var(--p-vermilion);
+
+  /* type */
+  --font-display: 'Marcellus', Georgia, serif;
+  --font-ui: 'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.5rem, 2vw, 1.9rem);
+  --fs-2xl: clamp(2.1rem, 3.6vw, 3.2rem);
+  --fs-3xl: clamp(2.7rem, 5.2vw, 4.8rem);
+  --fs-hero: clamp(3.2rem, 7.2vw, 6.8rem);
+  --tracking-caps: .24em;
+
+  /* space + layout */
+  --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.5rem;
+  --sp-6: 2rem; --sp-7: 3rem; --sp-8: 4.5rem; --sp-9: 7rem;
+  --section: clamp(4.5rem, 9vw, 8.5rem);
+  --wrap: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 2px;
+  --radius-arch: 999px 999px 2px 2px;
+  --shadow-soft: 0 18px 40px -24px rgba(48, 35, 31, .5);
+  --shadow-lift: 0 30px 56px -26px rgba(48, 35, 31, .6);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* ---------- 3. COMPONENT ---------- */
+  --btn-h: 3rem;
+  --btn-primary-bg: var(--p-maroon);
+  --btn-primary-fg: var(--p-ivory);
+  --btn-primary-bg-hover: var(--p-burgundy);
+  --btn-ghost-border: var(--p-brass);
+  --btn-light-bg: var(--p-ivory);
+  --btn-light-fg: var(--p-maroon);
+  --card-plate: var(--p-cream);
+  --card-frame: var(--line);
+  --header-bg: var(--p-ivory);
+  --announce-bg: var(--p-burgundy);
+  --announce-fg: var(--p-champagne);
+  --footer-bg: var(--p-burgundy);
+  --footer-fg: var(--p-champagne);
+}
