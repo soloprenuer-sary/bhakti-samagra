@@ -1,11 +1,13 @@
-# Divine – heritage idols storefront
+# Divine storefront (React)
 
-Static site (HTML, CSS, JavaScript with GSAP and Lenis). No build step.
+React 19, React Router, Three.js (react-three-fiber), GSAP and Lenis, built with Vite.
 
-Run locally:
+```
+npm install
+npm run dev     # http://localhost:4175
+npm run build   # output in dist/
+```
 
-    python -m http.server 4174
-
-Deploy: import this repository in Vercel. Framework preset "Other", no build command.
-
-Demo content: address, phone, email, founder story and testimonials are placeholders, and `vercel.json` sends `noindex` until they are replaced.
+- `src/pages` pages, `src/components` shared parts, `src/three` the 3D hero and product viewer
+- `src/lib/catalog.js` demo catalogue or WooCommerce (see BACKEND.md)
+- CONTENT.md lists what is still needed from the owner

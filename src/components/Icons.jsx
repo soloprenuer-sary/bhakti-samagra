@@ -1,0 +1,14 @@
+const I = (children) => (props) => <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>{children}</svg>;
+export const Search = I(<><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>);
+export const User = I(<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></>);
+export const Heart = I(<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />);
+export const Bag = I(<><path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8a3 3 0 0 1 6 0" /></>);
+export const Menu = I(<path d="M4 7h16M4 12h16M4 17h10" />);
+export const Close = I(<path d="M6 6l12 12M18 6L6 18" />);
+export const Instagram = I(<><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.6" /><circle cx="17" cy="7" r=".6" /></>);
+export const Facebook = I(<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" />);
+export const Youtube = I(<><rect x="3" y="6" width="18" height="12" rx="3" /><path d="M10 9.5l5 2.5-5 2.5z" /></>);
+export const Whatsapp = I(<><path d="M4 20l1.2-4A8 8 0 1 1 8 19z" /><path d="M9 9c0 3 3 6 6 6l1-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" /></>);
+export const Truck = I(<><path d="M2 6h11v10H2zM13 10h5l3 3v3h-8" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></>);
+export const Box = I(<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" />);
+export const Help = I(<><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4" height="6" rx="1" /><rect x="17" y="14" width="4" height="6" rx="1" /></>);

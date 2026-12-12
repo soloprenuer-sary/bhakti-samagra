@@ -1,0 +1,59 @@
+/* Divine Heritage – temple gates
+   One component, five carved frames (cusp, ogee, round, gable, green) used in a different style per section.
+   Markup: .gate-wrap > .gate.gate--SHAPE > (.gate__win > img) + img.gate__ring */
+.gate-wrap{display:block;width:100%;padding:24% 10% 3%}
+.gate{position:relative;display:block;width:100%;aspect-ratio:300/420}
+.gate__win{position:absolute;inset:0;display:block;background:var(--plate,var(--p-cream));isolation:isolate;overflow:hidden;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+  -webkit-mask-image:url(/assets/art/arch-mask.svg);mask-image:url(/assets/art/arch-mask.svg)}
+.gate--ogee .gate__win{-webkit-mask-image:url(/assets/art/mask-ogee.svg);mask-image:url(/assets/art/mask-ogee.svg)}
+.gate--round .gate__win{-webkit-mask-image:url(/assets/art/mask-round.svg);mask-image:url(/assets/art/mask-round.svg)}
+.gate--gable .gate__win{-webkit-mask-image:url(/assets/art/mask-gable.svg);mask-image:url(/assets/art/mask-gable.svg)}
+.gate__win::before{content:"";position:absolute;inset:0;background:url(/assets/art/pattern-floral.svg);opacity:.14}
+.gate__win>img{position:absolute;left:8%;bottom:3%;width:84%;height:78%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply;filter:brightness(1.03) contrast(1.04);transition:transform 1s var(--ease);transform-origin:50% 100%}
+.gate__win>img.scene{left:0;top:0;bottom:auto;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;filter:none;transform-origin:50% 50%}
+.gate__win>img.cut{left:14%;width:72%;height:70%;bottom:9%;mix-blend-mode:normal;filter:drop-shadow(0 7px 5px rgba(48,35,31,.4))}
+a:hover>.gate-wrap .gate__win>img:not(.scene),.gate:hover .gate__win>img:not(.scene){transform:scale(1.05)}
+.gate__ring{position:absolute;left:-10%;top:-21.43%;width:120%;max-width:none;pointer-events:none;z-index:3;filter:drop-shadow(0 14px 18px rgba(48,35,31,.28))}
+@media (max-width:640px){.gate-wrap{padding:24% 6% 3%}}
+
+/* ---------- richer gates: spotlight, floor shadow, plinth step ---------- */
+.gate__win::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(70% 45% at 50% 100%,rgba(48,35,31,.22),transparent 70%),radial-gradient(80% 55% at 50% 22%,rgba(255,250,235,.38),transparent 70%),linear-gradient(90deg,rgba(48,35,31,.16),transparent 18%,transparent 82%,rgba(48,35,31,.16))}
+.gate::after{content:"";position:absolute;left:-8%;right:-8%;bottom:-2.4%;height:3.4%;z-index:4;pointer-events:none;
+  background:linear-gradient(#E9D3A4 0 22%,#B88B4A 22% 60%,#6E4B25 60%);box-shadow:0 8px 14px -4px rgba(48,35,31,.45)}
+.gate--door::after{display:none}
+.gate--door .gate__win{-webkit-mask-image:url(/assets/art/mask-door.svg);mask-image:url(/assets/art/mask-door.svg)}
+
+/* ---------- product cards: every card is a doorway ---------- */
+.pcard__media{aspect-ratio:auto;background:none;border:0;overflow:visible;isolation:auto}
+.pcard__media::before{display:none}
+.pcard__media .gate-wrap{padding:23% 9% 3%}
+.pcard__media .gate__win>img{position:absolute;inset:auto;left:8%;bottom:3%;width:84%;height:78%}
+.pcard__media .gate__ring{position:absolute;inset:auto;left:-10%;top:-21.43%;width:120%;height:auto;mix-blend-mode:normal;filter:drop-shadow(0 12px 14px rgba(48,35,31,.28))}
+.pcard__tag{top:.6rem;left:.2rem;z-index:5}
+.pcard__wish{top:.4rem;right:.2rem}
+.pcard:hover{transform:translateY(-6px)}
+.pcard:hover .gate__win>img{transform:scale(1.07)}
+.pcard:hover .gate__ring{filter:drop-shadow(0 18px 22px rgba(48,35,31,.38)) brightness(1.04)}
+
+
+/* ---------- v2: the three chosen frames (1 carved gold, 3 ivory marigold, 8 teal peacock) with a big idol ---------- */
+.gx{position:relative;display:block;width:100%;aspect-ratio:680/870}
+.gx::before{content:"";position:absolute;left:20%;right:20%;top:28%;bottom:15%;background:radial-gradient(ellipse at 50% 42%,var(--glow,#FFE9A6) 0,rgba(255,233,166,0) 72%);opacity:.75;pointer-events:none}
+.gx__w{position:absolute;inset:0;overflow:hidden}
+.gx__i{position:absolute;left:0;right:0;margin:auto;bottom:14.9%;width:42%;height:50%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 8px rgba(48,35,31,.42));transition:transform .9s var(--ease);transform-origin:50% 100%}
+.gx__f{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:2}
+a:hover .gx__i,.gx:hover .gx__i{transform:scale(1.05)}
+
+/* product cards */
+.pcard__media .gx{margin-top:0}
+.pcard__media .gx__i{position:absolute;inset:auto 0 14.9% 0;margin:auto;width:42%;height:50%;object-fit:contain;object-position:50% 100%;mix-blend-mode:normal;filter:drop-shadow(0 10px 8px rgba(48,35,31,.42))}
+.pcard__media .gx__f{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:normal;filter:none}
+.pcard__media .gate-wrap{padding:0}
+.pcard:hover .gx__i{transform:scale(1.06)}
+.pcard__tag{top:2.2rem;left:.2rem}
+.pcard__wish{top:2rem;right:.4rem}
+
+.gx__i{mix-blend-mode:multiply}
+.pcard__media .gx__i{mix-blend-mode:multiply}

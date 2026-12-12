@@ -1,0 +1,16 @@
+/* Three.js layers */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:110;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#B8872F,#E3B95A,#B8872F);pointer-events:none}
+.mural__gl{position:absolute;z-index:8;pointer-events:none}
+.mural--3d .mural__stage>img,.mural--3d .mural__scene,.mural--3d .mural__idol img{opacity:0!important;animation:none}
+.cnt.bump{animation:bump .45s var(--ease)}
+.cnt[data-n="0"].bump{animation:none}
+@keyframes bump{50%{transform:scale(1.35)}}
+.viewtabs{display:flex;gap:.6rem;margin-bottom:.8rem}
+.viewtabs button{min-height:2.6rem;padding:0 1.2rem;border:1px solid var(--line);background:none;color:var(--text);font:inherit;cursor:pointer}
+.viewtabs button[aria-pressed="true"]{background:var(--p-maroon);border-color:var(--p-maroon);color:#F6EEDF}
+.viewer{position:relative;aspect-ratio:4/5;width:100%;max-width:max(18rem,calc((100vh - var(--hdr-h,9rem) - 8rem)*.8));background:radial-gradient(ellipse 70% 60% at 50% 40%,#8E3B41,#4A1B20 70%,#2F1013);border-radius:999px 999px 0 0;overflow:hidden;cursor:grab;touch-action:pan-y}
+.viewer:active{cursor:grabbing}
+.viewer p{position:absolute;left:0;right:0;bottom:.8rem;text-align:center;font-size:var(--fs-xs);color:#E9DCC0;pointer-events:none}
+/* the whole image column is pinned, photos and 3D alike */
+@media (min-width:981px){.pdp__media{position:sticky;top:calc(var(--hdr-h,9rem) + 1rem);align-self:start}.pdp__media .gallery{position:static}}
+@media (min-width:981px){.page-hero__gate~.page-hero__in .dnav{max-width:calc(100% - 17rem)}}
