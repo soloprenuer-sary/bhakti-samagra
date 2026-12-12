@@ -1,3 +1,4 @@
+'use client';
 /* The hero mural rebuilt in Three.js. Each artwork layer is placed exactly where the HTML version
    draws it, then pushed to its own depth, so the window gains real parallax. The HTML stays
    underneath (invisible) for links, screen readers and as the fallback without WebGL. */
@@ -104,6 +105,7 @@ function Scene({ W, H, layers, onReady }) {
   const meshes = useRef([]);
   const pointer = useRef({ x: 0, y: 0 });
   const clock = useRef(0);
+  const frames = useRef(0);
   const dist = 1200;
 
   useEffect(() => {
@@ -112,14 +114,15 @@ function Scene({ W, H, layers, onReady }) {
     camera.position.set(0, 0, dist); camera.far = 4000; camera.updateProjectionMatrix();
   }, [camera, size]);
   useEffect(() => {
-    onReady();
     if (!fine) return undefined;
     const move = (e) => { pointer.current = { x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 }; };
     window.addEventListener('pointermove', move, { passive: true });
     return () => window.removeEventListener('pointermove', move);
-  }, [onReady]);
+  }, []);
 
   useFrame((state, dt) => {
+    /* hide the flat artwork only once the 3D copy has been drawn over it */
+    if (++frames.current === 3) onReady();
     clock.current += Math.min(dt, 0.05);
     const t = clock.current;
     const idle = fine ? 0 : Math.sin(t * 0.5) * 0.25; // phones have no pointer: sway gently
@@ -129,11 +132,11 @@ function Scene({ W, H, layers, onReady }) {
     layers.forEach((l, i) => {
       const m = meshes.current[i];
       if (!m) return;
-      const p = reduce ? 1 : THREE.MathUtils.clamp((t - l.delay) / 1.1, 0, 1);
-      const e = 1 - Math.pow(1 - p, 3);
-      const s = (dist - l.z) / dist; // keeps the same apparent size at depth
-      m.material.opacity = e;
-      m.position.set(l.x * s, (l.y - (1 - e) * 60) * s, l.z);
+      /* starts flat, exactly over the HTML artwork, then the layers part into depth */
+      const p = reduce ? 1 : THREE.MathUtils.clamp((t - l.delay) / 1.4, 0, 1);
+      const z = l.z * (1 - Math.pow(1 - p, 3));
+      const s = (dist - z) / dist; // keeps the same apparent size at depth
+      m.position.set(l.x * s, l.y * s, z);
       const sway = l.key.includes('peacock') ? Math.sin(t * 0.9 + (l.key.endsWith('r') ? 3 : 0)) * 0.02 : 0;
       m.rotation.z = sway;
       m.scale.setScalar(s);
@@ -145,7 +148,7 @@ function Scene({ W, H, layers, onReady }) {
       {layers.map((l, i) => (
         <mesh key={l.key} ref={(m) => { meshes.current[i] = m; }} renderOrder={l.z}>
           <planeGeometry args={[l.w, l.h]} />
-          <meshBasicMaterial map={l.map} transparent depthWrite={false} toneMapped={false} opacity={0} />
+          <meshBasicMaterial map={l.map} transparent depthWrite={false} toneMapped={false} />
         </mesh>
       ))}
       {!reduce && <Motes W={W} H={H} />}

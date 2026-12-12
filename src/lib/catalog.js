@@ -1,63 +1,33 @@
-/* Catalogue and WooCommerce Store API adapter.
+/* Catalogue, read on the server so product pages arrive as finished HTML.
    Conventions in WordPress (see BACKEND.md):
      categories under a parent "deity" -> Shop by deity; under "collection" -> Collections
      attributes Finish, Height, Pose -> filters; attribute Model (a .glb address) -> 3D viewer
      tag "new" -> New arrivals; an image with "cutout" in its name -> used inside the frames */
+import sanitize from 'sanitize-html';
 import demo from './demo.js';
 
-export const config = {
-  api: import.meta.env.VITE_STORE_API || '',
-  accountUrl: import.meta.env.VITE_ACCOUNT_URL || '',
-  trackUrl: import.meta.env.VITE_TRACK_URL || ''
-};
-export const live = !!config.api;
-const cfg = config;
+const STORE = (process.env.STORE_URL || '').replace(/\/$/, '');
+
+const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘' };
+function plain(s) {
+  return sanitize(String(s || ''), { allowedTags: [], allowedAttributes: {} })
+    .replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : entities[e] || m)
+    .trim();
+}
+/* product descriptions keep their formatting, without scripts, styles or event handlers */
+const safeHtml = (s) => sanitize(String(s || ''), {
+  allowedTags: ['p', 'br', 'ul', 'ol', 'li', 'strong', 'b', 'em', 'i', 'h2', 'h3', 'h4', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'img', 'a', 'div', 'span', 'figure', 'figcaption', 'blockquote'],
+  allowedAttributes: { a: ['href'], img: ['src', 'alt', 'loading'] },
+  allowedSchemes: ['https', 'http'],
+  transformTags: { img: sanitize.simpleTransform('img', { loading: 'lazy' }) }
+});
 
 function modelUrl(w) {
   const a = (w.attributes || []).find((x) => x.name.toLowerCase() === 'model');
   const u = a && a.terms && a.terms[0] ? a.terms[0].name : '';
   return /^https:\/\/\S+\.glb$/i.test(u) ? u : '';
 }
-  var base = cfg.api.replace(/\/$/, '') + '/wc/store/v1';
-  var token = null, nonce = null;
-  try { token = localStorage.getItem('dh.token'); } catch (e) { /* storage unavailable */ }
-
-  function call(path, opts) {
-    opts = opts || {};
-    var headers = { 'Accept': 'application/json' };
-    if (opts.body) headers['Content-Type'] = 'application/json';
-    if (token) headers['Cart-Token'] = token;
-    if (nonce) headers['Nonce'] = nonce;
-    return fetch(base + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined }).then(function (r) {
-      var t = r.headers.get('Cart-Token'), n = r.headers.get('Nonce');
-      if (t) { token = t; try { localStorage.setItem('dh.token', t); } catch (e) { /* ignore */ } }
-      if (n) nonce = n;
-      return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error(plain(j.message || 'The store did not respond (' + r.status + ')'));
-        return j;
-      });
-    });
-  }
-
-  /* text from WordPress is escaped before it goes anywhere near innerHTML */
-  function plain(s) { var d = new DOMParser().parseFromString(String(s || ''), 'text/html'); return (d.body.textContent || '').trim(); }
-  /* no markup characters survive, and no HTML entities are left to show up in titles */
   function esc(s) { return plain(s).replace(/</g, '‹').replace(/>/g, '›').replace(/"/g, '”').replace(/'/g, '’'); }
-  /* product descriptions keep their formatting, without scripts, styles or event handlers */
-  function safeHtml(s) {
-    var d = new DOMParser().parseFromString(String(s || ''), 'text/html');
-    var ok = /^(P|BR|UL|OL|LI|STRONG|B|EM|I|H2|H3|H4|TABLE|THEAD|TBODY|TR|TD|TH|IMG|A|DIV|SPAN|FIGURE|FIGCAPTION|BLOCKQUOTE)$/;
-    Array.prototype.slice.call(d.body.querySelectorAll('*')).forEach(function (el) {
-      if (!ok.test(el.tagName)) { el.remove(); return; }
-      Array.prototype.slice.call(el.attributes).forEach(function (a) {
-        var n = a.name.toLowerCase();
-        var keep = n === 'alt' || ((n === 'src' || n === 'href') && /^(https?:|\/)/i.test(a.value.trim()));
-        if (!keep) el.removeAttribute(a.name);
-      });
-      if (el.tagName === 'IMG') el.setAttribute('loading', 'lazy');
-    });
-    return d.body.innerHTML;
-  }
   function url(u) { return /^https?:\/\//i.test(u || '') ? u.replace(/"/g, '%22') : '/assets/art/lotus-mark.svg'; }
 
   var plates = ['cream', 'champagne', 'sand', 'mist-teal', 'mist-rose', 'mist-pink', 'mist-sky', 'mist-sage', 'mist-saffron', 'mist-lilac'];
@@ -93,7 +63,9 @@ function modelUrl(w) {
         plate: 'var(--p-' + plates[i % plates.length] + ')',
         collections: cCats.filter(function (c) { return mine.indexOf(c.id) > -1; }).map(function (c) { return c.slug; }),
         best: i + 1, isNew: tags.indexOf('new') > -1, desc: esc(w.short_description) || esc(w.description).slice(0, 220),
-        model: modelUrl(w), html: safeHtml(w.description), craft: 'Designed digitally, printed in UV resin and finished by hand.',
+        model: modelUrl(w), html: safeHtml(w.description),
+        thumb: url((photos[0] && (photos[0].thumbnail || photos[0].src)) || ''), set: (photos[0] && photos[0].srcset) || '', cutSet: ((cut || photos[0]) && (cut || photos[0]).srcset) || '',
+        sets: photos.map(function (m) { return m.srcset || ''; }), craft: 'Designed digitally, printed in UV resin and finished by hand.',
         img: main, cut: cut ? url(cut.src) : main, gallery: photos.map(function (m) { return url(m.src); }),
         inStock: w.is_in_stock !== false
       };
@@ -109,19 +81,18 @@ function modelUrl(w) {
   }
 
 
-export { call };
 
+async function get(path) {
+  const r = await fetch(STORE + '/wp-json/wc/store/v1' + path, { next: { revalidate: 300 } });
+  if (!r.ok) throw new Error('The store did not respond (' + r.status + ')');
+  return r.json();
+}
+
+/* never show demo prices on a connected store: a failure here shows the error page instead */
 export async function loadCatalog() {
-  if (!live) {
-    demo.products.forEach((p) => Object.assign(p, { cut: '/assets/cutouts/' + p.id + '.png', gallery: [p.img], inStock: true, html: '', model: '', wcId: null }));
-    return demo;
+  if (!STORE) {
+    return { ...demo, products: demo.products.map((p) => ({ ...p, cut: '/assets/cutouts/' + p.id + '.webp', thumb: p.img, gallery: [p.img], inStock: true, html: '', model: '', wcId: null })) };
   }
-  try {
-    const c = JSON.parse(sessionStorage.getItem('dh.catalog'));
-    if (c && Date.now() - c.at < 5 * 60000 && c.api === cfg.api) return c.data;
-  } catch (e) { /* no cache */ }
-  const [list, cats] = await Promise.all([call('/products?per_page=100'), call('/products/categories?per_page=100')]);
-  const data = map(list, cats);
-  try { sessionStorage.setItem('dh.catalog', JSON.stringify({ at: Date.now(), api: cfg.api, data })); } catch (e) { /* storage unavailable */ }
-  return data;
+  const [list, cats] = await Promise.all([get('/products?per_page=100'), get('/products/categories?per_page=100')]);
+  return map(list, cats);
 }

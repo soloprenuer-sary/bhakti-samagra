@@ -1,3 +1,4 @@
+'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 export const inr = (n) => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -12,15 +13,17 @@ const Ctx = createContext(null);
 export const useShop = () => useContext(Ctx);
 
 export function ShopProvider({ catalog, children }) {
-  const [cart, setCart] = useState(() => store.get('dh.cart', {}));
-  const [wish, setWish] = useState(() => store.get('dh.wish', []));
+  const [cart, setCart] = useState({});
+  const [wish, setWish] = useState([]);
+  const [ready, setReady] = useState(false); // the bag lives in the browser, so it arrives after the first paint
   const [layer, setLayer] = useState(null); // 'bag' | 'wish' | 'menu' | 'search'
   const [quick, setQuick] = useState(null);
   const [message, setMessage] = useState('');
   const timer = useRef();
 
-  useEffect(() => store.set('dh.cart', cart), [cart]);
-  useEffect(() => store.set('dh.wish', wish), [wish]);
+  useEffect(() => { setCart(store.get('dh.cart', {})); setWish(store.get('dh.wish', [])); setReady(true); }, []);
+  useEffect(() => { if (ready) store.set('dh.cart', cart); }, [cart, ready]);
+  useEffect(() => { if (ready) store.set('dh.wish', wish); }, [wish, ready]);
 
   const toast = useCallback((text) => {
     setMessage(text);
@@ -37,7 +40,7 @@ export function ShopProvider({ catalog, children }) {
     };
     const bag = Object.keys(cart).map((k) => ({ p: byId(k), q: cart[k] })).filter((x) => x.p);
     return {
-      D, byId, cover, bag, wish, toast, layer, setLayer, quick, setQuick, message,
+      D, byId, cover, bag, wish, ready, toast, layer, setLayer, quick, setQuick, message,
       count: bag.reduce((a, x) => a + x.q, 0),
       add(id, q = 1) {
         const p = byId(id);
@@ -55,7 +58,7 @@ export function ShopProvider({ catalog, children }) {
         setWish((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id]));
       }
     };
-  }, [catalog, cart, wish, layer, quick, message, toast]);
+  }, [catalog, cart, wish, ready, layer, quick, message, toast]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

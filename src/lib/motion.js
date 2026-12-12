@@ -7,11 +7,13 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: 'power3.out', duration: 0.9 });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-export const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const browser = typeof window !== 'undefined';
+const media = (q) => browser && window.matchMedia(q).matches;
+export const reduce = media('(prefers-reduced-motion: reduce)');
+export const fine = media('(hover: hover) and (pointer: fine)');
 
 /* wheel and trackpad are eased; touch keeps the phone's own momentum */
-export const lenis = reduce ? null : new Lenis({ lerp: 0.1, smoothWheel: true, allowNestedScroll: true, anchors: { offset: -96 } });
+export const lenis = !browser || reduce ? null : new Lenis({ lerp: 0.075, wheelMultiplier: 0.95, smoothWheel: true, allowNestedScroll: true, anchors: { offset: -96 } });
 if (lenis) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));

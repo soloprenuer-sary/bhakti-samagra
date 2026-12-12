@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+'use client';
+import { Link } from '../lib/router.jsx';
 
 export default function HomeMarkup({ slots }) {
   return (<>
@@ -30,6 +31,7 @@ export default function HomeMarkup({ slots }) {
 </section>
 <div className={"frieze"} aria-hidden={"true"}></div>
 
+{slots.ribbon}
 {/* ============ SHOP BY DEITY ============ */}
 <section className={"sec deities pattern"} id={"deities"} aria-labelledby={"deitiesTitle"}>
   <div className={"wrap"}>

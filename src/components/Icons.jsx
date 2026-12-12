@@ -1,3 +1,4 @@
+'use client';
 const I = (children) => (props) => <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>{children}</svg>;
 export const Search = I(<><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></>);
 export const User = I(<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></>);

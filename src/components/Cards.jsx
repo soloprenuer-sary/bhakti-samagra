@@ -1,12 +1,13 @@
-import { Link } from 'react-router-dom';
+'use client';
+import { Link } from '../lib/router.jsx';
 import { useShop, inr, off } from '../lib/shop.jsx';
 import { Heart } from './Icons.jsx';
 
-export function Gate({ p, frame = 1, glow }) {
+export function Gate({ p, frame = 1, glow, eager }) {
   return (
     <span className="gx" style={glow ? { '--glow': glow } : undefined}>
-      <span className="gx__w"><img className="gx__i" src={p.cut} alt={p.name + ' sculpture'} loading="lazy" /></span>
-      <img className="gx__f" src={'/assets/art/gate-frame-' + frame + '.svg'} alt="" />
+      <span className="gx__w"><img className="gx__i" src={p.cut} srcSet={p.cutSet || undefined} sizes="(max-width: 640px) 45vw, 300px" alt={p.name + ' sculpture'} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" /></span>
+      <img className="gx__f" src={'/assets/art/gate-frame-' + frame + '.svg'} alt="" loading={eager ? 'eager' : 'lazy'} />
     </span>
   );
 }
@@ -15,14 +16,14 @@ export function Price({ p }) {
   return <><b>{inr(p.price)}</b>{p.mrp > p.price && <><s>{inr(p.mrp)}</s><em>{off(p)}% off</em></>}</>;
 }
 
-export function ProductCard({ p, delay = 0, frame = 1 }) {
+export function ProductCard({ p, delay = 0, frame = 1, eager }) {
   const { wish, toggleWish, add, setQuick } = useShop();
   const tag = !p.inStock ? 'Sold out' : p.isNew ? 'New' : off(p) ? off(p) + '% off' : '';
   return (
-    <article className="pcard rv" style={{ '--d': delay + 's' }}>
+    <article className={eager ? 'pcard' : 'pcard rv'} style={{ '--d': delay + 's' }}>
       <Link className="pcard__media" to={'/product/' + p.id} style={{ '--plate': p.plate }} aria-label={p.name}>
         {tag && <span className="pcard__tag">{tag}</span>}
-        <Gate p={p} frame={frame} />
+        <Gate p={p} frame={frame} eager={eager} />
       </Link>
       <button className="pcard__wish" type="button" onClick={() => toggleWish(p.id)} aria-pressed={wish.includes(p.id)} aria-label={'Save ' + p.name + ' to wishlist'}><Heart /></button>
       <div className="pcard__body">

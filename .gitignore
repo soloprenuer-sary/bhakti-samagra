@@ -1,7 +1,6 @@
 node_modules
-dist
-.vercel/
-.DS_Store
-Thumbs.db
+.next
+next-env.d.ts
 .env*.local
 .env
+.vercel

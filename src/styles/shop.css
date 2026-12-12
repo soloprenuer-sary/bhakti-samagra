@@ -94,7 +94,7 @@
 .pdp__title{font-size:clamp(2.5rem,4.2vw,3.8rem);font-weight:500}
 .pdp__info .price-line b{font-size:2.4rem}
 .pdp__lede{font-size:var(--fs-lg);color:var(--text-soft)}
-.opt h3{font-family:var(--font-ui);font-size:var(--fs-xs);letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-bottom:.7rem;color:var(--text)}
+.opt h3{font-family:var(--font-ui);font-size:var(--fs-xs);letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin-bottom:.7rem;color:var(--text)}
 .opt h3 span{color:var(--text-soft);font-weight:500;letter-spacing:.06em;text-transform:none;margin-left:.4rem}
 .variants{display:flex;flex-wrap:wrap;gap:.6rem}
 .variant{display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);padding:.35rem 1rem .35rem .35rem;font-size:var(--fs-sm);transition:border-color .3s}

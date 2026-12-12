@@ -52,8 +52,8 @@
   --focus: var(--p-vermilion);
 
   /* type */
-  --font-display: 'Marcellus', Georgia, serif;
-  --font-ui: 'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--f-display), Georgia, serif;
+  --font-ui: var(--f-ui), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fs-xs: .75rem;
   --fs-sm: .875rem;
   --fs-md: 1rem;

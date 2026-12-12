@@ -32,19 +32,11 @@ Until `js/config.js` has an address, the site runs on the built-in demo catalogu
 
 ## Point the site at the store
 
-Set these as environment variables (in Vercel: Settings, Environment Variables; on your computer: a `.env.local` file), then deploy again.
+In Vercel (Settings, Environment Variables), or in a `.env.local` file on your computer, set `STORE_URL` to the WordPress address, then deploy again.
+`NEXT_PUBLIC_ACCOUNT_URL` and `NEXT_PUBLIC_TRACK_URL` are optional. The site forwards `/wp-json` to WordPress itself, so there is nothing else to set up.
+Product changes in WordPress show on the site within about five minutes.
 
-```
-VITE_STORE_API=/wp-json
-VITE_ACCOUNT_URL=
-VITE_TRACK_URL=
-```
-
-Recommended (no cross-origin problems): in `vercel.json`, put this as the **first** entry of `rewrites`.
-
-```json
-{ "source": "/wp-json/:path*", "destination": "https://YOUR-STORE/wp-json/:path*" }
-```
+A secret key (such as `X-Akrinity-Key`) must only be used in server code (`src/app/api/...`), never in a `NEXT_PUBLIC_` value.
 
 ## Real 3D models
 

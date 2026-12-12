@@ -10,7 +10,7 @@ const __w = {};
   };
   function P(id, name, deity, deityLabel, finish, h, pose, price, mrp, pl, collections, best, isNew, desc, craft) {
     return { id: id, name: name, deity: deity, deityLabel: deityLabel, finish: finish, h: h, pose: pose, price: price, mrp: mrp,
-      plate: plate[pl], collections: collections, best: best, isNew: !!isNew, desc: desc, craft: craft, img: '/assets/products/' + id + '.jpg' };
+      plate: plate[pl], collections: collections, best: best, isNew: !!isNew, desc: desc, craft: craft, img: '/assets/products/' + id + '.webp' };
   }
   var products = [
     P('shiva-mahayogi', 'Mahayogi Shiva', 'shiva', 'Lord Shiva', 'Black', 8.89, 'Meditation, dhyan mudra', 1497.5, 2999, 'pink', ['mahadev'], 1, false,

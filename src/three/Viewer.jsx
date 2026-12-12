@@ -1,3 +1,4 @@
+'use client';
 /* Product in 3D. With a real model (a .glb address on the product) it can be turned all the way
    round. Without one, the photograph cutout stands on a lit pedestal inside a carved arch and
    turns a little: a flat photo cannot show the back, so it does not pretend to. */
