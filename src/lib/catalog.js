@@ -33,6 +33,7 @@ function modelUrl(w) {
   var plates = ['cream', 'champagne', 'sand', 'mist-teal', 'mist-rose', 'mist-pink', 'mist-sky', 'mist-sage', 'mist-saffron', 'mist-lilac'];
 
   function map(list, cats) {
+    list = list.filter(function (w) { return !(w.tags || []).some(function (t) { return t.slug === 'demo-dome'; }); });
     var root = function (slug) { return cats.filter(function (c) { return c.slug === slug && !c.parent; })[0]; };
     var kids = function (slug) { var r = root(slug); return r ? cats.filter(function (c) { return c.parent === r.id && c.count > 0; }) : []; };
     var dCats = kids('deity'), cCats = kids('collection');

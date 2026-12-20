@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Pavilion preview</title>
+<style>html,body{margin:0;height:100%;background:#222;overflow:hidden}#i{position:fixed;left:12px;top:10px;color:#fff;font:14px sans-serif;background:#0008;padding:6px 10px;border-radius:6px}</style>
+<div id="i">loading</div>
+<script type="importmap">{"imports":{"three":"/demo-3d/three/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from '/demo-3d/jsm/loaders/GLTFLoader.js';
+import {DRACOLoader} from '/demo-3d/jsm/loaders/DRACOLoader.js';
+import {OrbitControls} from '/demo-3d/jsm/controls/OrbitControls.js';
+const q=new URLSearchParams(location.search);
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(1);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.outputColorSpace=THREE.SRGBColorSpace;
+const s=new THREE.Scene();s.background=new THREE.Color(0xc9b79a);
+const cube=new THREE.CubeTextureLoader().setPath('/demo-3d/env/').load(['px.jpg','nx.jpg','py.jpg','ny.jpg','pz.jpg','nz.jpg']);
+cube.colorSpace=THREE.SRGBColorSpace;const pm=new THREE.PMREMGenerator(r);s.environment=pm.fromCubemap(cube).texture;s.environmentIntensity=1.6;s.add(new THREE.HemisphereLight(0xfff0dc,0x8a6a4a,1.6));
+const cam=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.05,100);
+const pos=(q.get('cam')||'4.2,1.6,-4.4').split(',').map(Number);cam.position.set(...pos);
+const c=new OrbitControls(cam,r.domElement);c.target.set(0,1.3,0);c.update();
+const dr=new DRACOLoader().setDecoderPath('/demo-3d/jsm/libs/draco/gltf/');
+const L=new GLTFLoader().setDRACOLoader(dr);
+const sp=new THREE.SpotLight(0xffe0b0,60,12,0.9,0.6);sp.position.set(0,3.5,1.2);sp.target.position.set(0,1,0);s.add(sp,sp.target);
+const pl=new THREE.PointLight(0xffc880,6,8);pl.position.set(0,1.8,0);s.add(pl);
+L.load('/demo-3d/pavilion_preview.glb',g=>{s.add(g.scene);let t=0;g.scene.traverse(o=>{if(o.isMesh)t+=o.geometry.index.count/3});document.getElementById('i').textContent='triangles '+t;window.READY=1;},undefined,e=>{document.getElementById('i').textContent='ERR '+e});
+(function a(){requestAnimationFrame(a);c.update();r.render(s,cam)})();
+</script>

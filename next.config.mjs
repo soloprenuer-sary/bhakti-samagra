@@ -10,7 +10,7 @@ export default {
     /* the browser talks to the store through this site, so there are no cross-origin problems */
     const proxy = store ? [{ source: '/wp-json/:path*', destination: store + '/wp-json/:path*' }] : [];
     /* the temple-gallery draft lives at /home-version2; the home page itself is unchanged */
-    return [...proxy, { source: '/home-version2', destination: '/home-version2/index.html' }];
+    return [...proxy, { source: '/home-version2', destination: '/home-version2/index.html' }, { source: '/demo-3d', destination: '/demo-3d/index.html' }];
   },
   async redirects() {
     const q = (key, value) => [{ type: 'query', key, value }];
