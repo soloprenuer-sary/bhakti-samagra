@@ -23,7 +23,9 @@ export default {
     ];
   },
   async headers() {
-    return [{ source: '/(.*)', headers: [
+    /* the dome videos and pictures: browsers keep them a day, so a repeat visit does not download 15 MB again */
+    const keep = [{ key: 'Cache-Control', value: 'public, max-age=86400' }];
+    return [{ source: '/assets/dome-v1/:file*', headers: keep }, { source: '/assets/dome/:file*', headers: keep }, { source: '/(.*)', headers: [
       ...(indexable ? [] : [{ key: 'X-Robots-Tag', value: 'noindex' }]),
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'X-Frame-Options', value: 'SAMEORIGIN' },

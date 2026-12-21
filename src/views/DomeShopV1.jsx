@@ -42,7 +42,7 @@ export default function DomeShopV1({ items }) {
     if (!A || !R) return undefined;
     S.exitLook = () => { S.look = false; setLook(null); };
     fetch('/assets/dome/meta.json').then((r) => r.json()).then(setMeta).catch(() => {});
-    let dead = false, raf = 0, ok = 0;
+    let dead = false, raf = 0;
     const D = TOUR.duration;
     const tv = (dir, t) => (dir > 0 ? t : D - t);                      // time inside the video that is played for this direction
     const seek = (v, t) => new Promise((res) => {
@@ -52,16 +52,22 @@ export default function DomeShopV1({ items }) {
       setTimeout(done, 1500);
     });
     const show = (v) => { const o = v === A ? R : A; v.classList.remove('off'); o.classList.add('off'); };
-    const loaded = () => { ok += 1; if (ok >= 2 && !dead) setReady(true); };
-    A.addEventListener('loadeddata', loaded, { once: true }); R.addEventListener('loadeddata', loaded, { once: true });
-    A.addEventListener('error', () => setFail(true)); R.addEventListener('error', () => setFail(true));
-    A.load(); R.load();
+    /* only the forward video loads at first; the reversed copy loads the first time the visitor scrolls back */
+    A.addEventListener('loadeddata', () => { if (!dead) setReady(true); }, { once: true });
+    A.addEventListener('error', () => setFail(true));
+    A.load();
+    const ensureRev = () => new Promise((res) => {
+      if (R.readyState >= 2) { res(); return; }
+      R.addEventListener('loadeddata', () => res(), { once: true });
+      if (R.preload !== 'auto') { R.preload = 'auto'; R.load(); }
+    });
     seek(A, stops[0].t);
 
     async function travel(target, fast) {
       if (S.moving || S.look || target === S.cur || target < 0 || target > last) return;
       S.moving = true; setMoving(true);
       const dir = target > S.cur ? 1 : -1, v = dir > 0 ? A : R;
+      if (dir < 0) await ensureRev();
       const t0 = tv(dir, stops[S.cur].t), t1 = tv(dir, stops[target].t);
       await seek(v, t0); show(v);
       const base = fast ? TOUR.fastSpeed : TOUR.speed, E = TOUR.easeSeconds, start = performance.now();
@@ -164,7 +170,7 @@ export default function DomeShopV1({ items }) {
   return (
     <div className="dv1" ref={box} data-lenis-prevent="" onPointerDown={onPD} onPointerMove={onPM} onPointerUp={onPU} onPointerCancel={onPU} onContextMenu={(e) => e.preventDefault()}>
       <video ref={vf} muted playsInline preload="auto" poster={TOUR.poster} src={TOUR.fwd} aria-label="Walk-through of the dome. Scroll to move." />
-      <video ref={vr} className="off" muted playsInline preload="auto" src={TOUR.rev} aria-hidden="true" />
+      <video ref={vr} className="off" muted playsInline preload="none" src={TOUR.rev} aria-hidden="true" />
       {!ready && <div className="dv1__load"><span>Loading the dome</span></div>}
       {showUI && s.kind === 'start' && (
         <div className="dv1-intro"><small>Demo</small><h1>The Dome of Divine Heritage</h1><p>Scroll to walk in and visit each idol.</p></div>
