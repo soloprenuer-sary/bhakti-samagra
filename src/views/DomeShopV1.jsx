@@ -88,52 +88,81 @@ export default function DomeShopV1({ items }) {
     }
     S.travel = travel;
 
-    /* input: one wheel gesture = one stop. Trackpad inertia keeps the gesture open, so it cannot trigger a second move. */
-    let lastWheel = 0, gesture = false;
-    const snap = (rt) => { if (lenis) lenis.scrollTo(window.scrollY + rt, { duration: 0.7, force: true }); else window.scrollBy({ top: rt, behavior: 'smooth' }); };
-    const onWheel = (e) => {
-      if (S.look) { e.preventDefault(); S.exitLook(); return; }        // scrolling leaves the look-around
-      const now = performance.now();
-      if (now - lastWheel > 170) gesture = false;
-      lastWheel = now;
-      const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
-      const inRange = (dir > 0 && S.cur < last) || (dir < 0 && S.cur > 0);
-      const rt = el.getBoundingClientRect().top;
-      if (Math.abs(rt) > 60 && !S.moving) {                            // tour not filling the screen yet: help the page settle onto it, otherwise let the page scroll
-        if (dir > 0 && S.cur === 0 && rt > 0 && rt < window.innerHeight * 0.6) { e.preventDefault(); snap(rt); }
-        else if (dir < 0 && S.cur === last && rt < 0 && -rt < window.innerHeight * 0.4) { e.preventDefault(); snap(rt); }
-        return;
+    /* input. The tour holds the screen: every wheel gesture, key or swipe moves one stop. The page only scrolls away from it
+       upwards from the first stop (header) or downwards from the last one (footer), always in one smooth glide. */
+    const el = box.current;
+    let lastWheel = 0, gesture = false, gliding = false, gt = 0;
+    const tourTop = () => el.getBoundingClientRect().top + window.scrollY;
+    const glide = (y) => {
+      gliding = true; clearTimeout(gt); gt = setTimeout(() => { gliding = false; }, 850);
+      if (lenis) lenis.scrollTo(y, { duration: 0.8, force: true, lock: true }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+    const pin = () => { const top = tourTop(); if (Math.abs(window.scrollY - top) > 4) glide(top); };
+    S.pin = pin;
+    /* one step in a direction; false = leave the event to the page */
+    const step = (dir) => {
+      const top = tourTop(), off = window.scrollY - top;
+      if (off < -4) {                                                  // page is above the tour
+        if (dir < 0) return false;
+        glide(top); if (S.cur === 0) travel(1, false); return true;
       }
-      if (S.moving || gesture) { if (inRange || S.moving || gesture) e.preventDefault(); return; }
-      if (!inRange || Math.abs(e.deltaY) < 8) return;                  // at the ends the page scrolls on as usual
-      e.preventDefault(); gesture = true; travel(S.cur + dir, false);
+      if (off > 4) {                                                   // page is below the tour (footer)
+        if (dir < 0 && off <= Math.max(el.offsetHeight, window.innerHeight) + 4) { glide(top); return true; }
+        return false;
+      }
+      if (dir > 0) {
+        if (S.cur < last) travel(S.cur + 1, false);
+        else glide(Math.min(top + el.offsetHeight, document.documentElement.scrollHeight - window.innerHeight));
+        return true;
+      }
+      if (S.cur > 0) { travel(S.cur - 1, false); return true; }
+      if (top > 4) { glide(0); return true; }
+      return false;
+    };
+    /* drawers, menus and dialogs keep their own scrolling */
+    const elsewhere = (t) => t && t.closest && t.closest('[role="dialog"],[aria-modal="true"],aside,.mega,.dv1-modal');
+    const onWheel = (e) => {
+      if (e.ctrlKey || elsewhere(e.target)) return;
+      const take = () => { e.preventDefault(); e.stopPropagation(); };
+      const now = performance.now();
+      if (now - lastWheel > 170) gesture = false;                      // trackpad inertia stays one gesture
+      lastWheel = now;
+      if (S.look) { take(); gesture = true; S.exitLook(); return; }     // scrolling leaves the look-around
+      if (S.moving || gliding || gesture) { take(); return; }
+      const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
+      if (!dir) return;
+      if (Math.abs(e.deltaY) < 8 && !e.deltaMode) { if (Math.abs(window.scrollY - tourTop()) <= 4) take(); return; }
+      if (step(dir)) { take(); gesture = true; }
     };
     const onKey = (e) => {
       if (S.look) { if (e.key === 'Escape') S.exitLook(); return; }
+      if (e.target && /input|textarea|select|button|^a$/i.test(e.target.tagName) && e.key === ' ') return;
       if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+      if (elsewhere(e.target)) return;
       const r = box.current && box.current.getBoundingClientRect(); if (!r || r.bottom < 0 || r.top > window.innerHeight) return;
-      if (['ArrowDown', 'PageDown', ' '].includes(e.key) && S.cur < last) { e.preventDefault(); travel(S.cur + 1, false); }
-      if (['ArrowUp', 'PageUp'].includes(e.key) && S.cur > 0) { e.preventDefault(); travel(S.cur - 1, false); }
+      const dir = ['ArrowDown', 'PageDown', ' '].includes(e.key) ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0;
+      if (!dir) return;
+      if (S.moving || gliding) { e.preventDefault(); return; }
+      if (step(dir)) e.preventDefault();
     };
     let ty = null;
     const onTS = (e) => { ty = e.touches[0].clientY; };
     const onTE = (e) => {
       if (S.look || ty === null) return; const dy = ty - e.changedTouches[0].clientY; ty = null;
-      if (Math.abs(dy) < 50) return;
-      if (dy > 0 && S.cur < last) travel(S.cur + 1, false); else if (dy < 0 && S.cur > 0) travel(S.cur - 1, false);
+      if (Math.abs(dy) < 50 || S.moving || gliding) return;
+      step(dy > 0 ? 1 : -1);
     };
-    const el = box.current;
-    el.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
     el.addEventListener('touchstart', onTS, { passive: true }); el.addEventListener('touchend', onTE, { passive: true });
     window.addEventListener('keydown', onKey);
     return () => {
-      dead = true; cancelAnimationFrame(raf); S.travel = null; S.exitLook = null;
-      el.removeEventListener('wheel', onWheel); el.removeEventListener('touchstart', onTS); el.removeEventListener('touchend', onTE);
+      dead = true; cancelAnimationFrame(raf); clearTimeout(gt); S.travel = null; S.pin = null; S.exitLook = null;
+      window.removeEventListener('wheel', onWheel, { capture: true }); el.removeEventListener('touchstart', onTS); el.removeEventListener('touchend', onTE);
       window.removeEventListener('keydown', onKey);
     };
   }, [last]);
 
-  const go = (i, fast) => { const S = st.current; if (S.travel) S.travel(i, fast); };
+  const go = (i, fast) => { const S = st.current; if (S.travel) { S.pin(); S.travel(i, fast); } };
   // a dot may be several stops away: one continuous fast move
   /* look around: a mouse drag (left or right button) on a resting stop, or the button, opens the 360 picture of that stop */
   const enterLook = (grab) => {
