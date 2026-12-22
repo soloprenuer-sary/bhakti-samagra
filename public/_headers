@@ -1,0 +1,5 @@
+# Netlify serves files in public/ directly, so their cache time is set here (next.config headers do not reach them)
+/assets/dome-v1/*
+  Cache-Control: public, max-age=86400
+/assets/dome/*
+  Cache-Control: public, max-age=86400
